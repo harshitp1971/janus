@@ -1,0 +1,9 @@
+id: oauth_state_csrf
+title: Missing OAuth state parameter (CSRF)
+category: oauth-csrf
+severity: high
+rfc9700_ref: "RFC 9700 §4.7 (CSRF)"
+cve_examples: ["CVE-2025-65107"]
+applies_when: "authorize request observed"
+detector: oauth_params
+detector_fn: state

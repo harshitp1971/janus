@@ -1,0 +1,8 @@
+id: cors_headers_passive
+title: CORS misconfiguration, clickjacking & weak CSP (passive)
+category: cors
+severity: medium
+rfc9700_ref: "OWASP WSTG-CLNT-07"
+detector: cors_headers
+detector_fn: passive
+

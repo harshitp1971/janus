@@ -1,0 +1,65 @@
+# Janus configuration
+
+capture:
+  port_a: 8080          # User A browser profile -> this proxy port
+  port_b: 8081          # User B browser profile -> this proxy port
+  flows_dir: runs       # per-run artifacts go under runs/<timestamp>/
+
+scope:
+  file: config/scope.txt
+
+engagement:
+  file: config/engagement.yaml   # optional entity-id guardrail (copy config/engagement.example.yaml). Absent => enforcement OFF (labs/local).
+
+ratelimit:
+  requests_per_second: 2.0   # polite pacing; never bypass WAF
+  max_retries: 3
+  backoff_seconds: 5         # on confirmed 429 / WAF rate-limit challenge, back off safely
+
+recon:
+  enable_wayback: true
+  enable_js_analysis: true
+  enable_spec_discovery: true
+  enable_crawl: true
+  enable_browser_crawl: false # set true to crawl SPAs via headless Playwright
+  enable_subdomains: true
+  enable_ct_logs: true
+  enable_adaptive_agent: true
+  max_agent_probes: 24
+  crawl_depth: 2
+  crawl_max_pages: 20
+  probe_sourcemaps: true
+  httpx_threads: 20
+  drop_extensions: [".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".woff", ".woff2", ".ico"]
+
+mailbox:
+  enabled: false             # turn on only when a flow needs email OTP/links
+  mode: imap                 # imap | gmail_api
+  # host / user / app_password OR oauth token are read from env, never hardcoded:
+  #   JANUS_MAIL_HOST, JANUS_MAIL_USER, JANUS_MAIL_PASS
+  sender_allowlist: []       # only read mail from these senders
+  subject_patterns: ["code", "verify", "otp", "reset", "confirm"]
+  lookback_minutes: 10       # only recent mail
+
+agent:
+  enabled: true              # supports Anthropic, OpenAI-compatible, Gemini, or Ollama via env vars
+  model: openai/gpt-oss-120b
+  thinking_level: grandmaster # fast | deep | extended | grandmaster
+  max_iterations: 20
+  auto_install_tools: true   # auto-download missing CLI tools (gau, httpx, katana, etc.)
+  auto_run_cli: false        # true (or --auto-cli) lets agent auto-run allowlisted scope-gated CLI commands
+  auto_local_oob: true       # true starts LocalOOBServer automatically during agent runs
+  browser_verify: false      # true (or --browser-verify) verifies XSS/CSPT/PP via Playwright when installed
+
+checks:
+  max_workers: 4             # bounded parallel detector execution
+  async_concurrency: 8       # bounded AsyncSafeClient request batching concurrency
+
+report:
+  dir: runs
+
+oob:
+  domain: ""                 # optional Collaborator/interactsh domain (or JANUS_OOB_DOMAIN env)
+  scheme: https
+  interactsh_url: ""         # optional interactsh server polling base URL (e.g. https://oast.pro)
+  auto_local: true           # start LocalOOBServer automatically for CLI active scans when domain is unset

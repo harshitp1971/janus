@@ -1,0 +1,9 @@
+id: cache_active
+title: Cache-busted Web Cache Deception, X-Forwarded-Host Poisoning & CPDoS HMO
+category: web-cache-poisoning
+severity: high
+rfc9700_ref: "PortSwigger WCD / CPDoS"
+detector: cache_poisoning
+detector_fn: active
+active: true
+

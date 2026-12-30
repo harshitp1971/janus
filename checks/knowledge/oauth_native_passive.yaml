@@ -1,0 +1,10 @@
+id: oauth_native_passive
+title: Native/Desktop OAuth — Loopback & Custom URI Scheme PKCE/State Audit
+category: oauth-native
+severity: high
+rfc9700_ref: "RFC 8252"
+applies_when: "has flows"
+detector: oauth_native
+detector_fn: passive
+active: false
+

@@ -1,0 +1,9 @@
+lab_id: portswigger-oidc-ssrf-01
+expected_findings:
+  - category: ssrf
+    severity: critical
+    must_find: true
+    notes: "logo_uri from dynamic client registration is fetched server-side (SSRF)"
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 1

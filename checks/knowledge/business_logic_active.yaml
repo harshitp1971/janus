@@ -1,0 +1,9 @@
+id: business_logic_active
+title: Workflow step-skipping and negative numeric validation check
+category: business-logic
+severity: high
+rfc9700_ref: "OWASP WSTG-BUSL"
+detector: business_logic
+detector_fn: active
+active: true
+

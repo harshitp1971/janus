@@ -1,0 +1,9 @@
+id: webauthn_active
+title: WebAuthn assertion replay, UV=0 strip & cross-user binding check (active)
+category: webauthn
+severity: high
+rfc9700_ref: "W3C WebAuthn"
+detector: webauthn_checks
+detector_fn: active
+active: true
+

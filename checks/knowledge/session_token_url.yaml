@@ -1,0 +1,7 @@
+id: session_token_url
+title: Session token in URL
+category: session
+severity: medium
+rfc9700_ref: "OWASP ASVS 3.1"
+detector: session_mgmt
+detector_fn: token_in_url

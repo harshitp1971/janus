@@ -1,0 +1,6 @@
+id: session_entropy
+title: Weak / predictable session token
+category: session
+severity: medium
+detector: session_mgmt
+detector_fn: entropy

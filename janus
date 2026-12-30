@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Janus launcher — always uses the project venv, so you never touch pip/python directly.
+# Usage: ./janus run --target https://... --chrome
+set -e
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV="$HERE/.venv"
+
+if [ ! -x "$VENV/bin/python" ]; then
+  echo "[janus] venv missing — running setup first..."
+  bash "$HERE/setup.sh"
+fi
+
+exec "$VENV/bin/python" "$HERE/main.py" "$@"

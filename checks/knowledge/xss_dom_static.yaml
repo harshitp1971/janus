@@ -1,0 +1,9 @@
+id: xss_dom_static
+title: Static JS source-to-sink, postMessage, framework & DOM clobbering analysis
+category: xss
+severity: medium
+rfc9700_ref: "OWASP WSTG-CLNT-01"
+detector: xss
+detector_fn: dom_static
+enabled: true
+

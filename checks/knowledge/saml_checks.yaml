@@ -1,0 +1,7 @@
+id: saml_checks
+title: SAML SSO assertion & XML signature wrapping surface
+category: saml
+severity: medium
+rfc9700_ref: "OWASP WSTG-ATHN"
+detector: saml_checks
+

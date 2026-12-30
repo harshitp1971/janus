@@ -1,0 +1,10 @@
+id: webhook_security_passive
+title: Webhook & Async Job Security — Signature, Timestamp & Secret Audit
+category: webhook-security
+severity: medium
+rfc9700_ref: "OWASP API Security / Webhook Hardening"
+applies_when: "has flows"
+detector: webhook_security
+detector_fn: passive
+active: false
+

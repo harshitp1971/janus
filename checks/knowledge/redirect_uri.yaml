@@ -1,0 +1,8 @@
+id: oauth_redirect_uri
+title: redirect_uri validation bypass
+category: oauth-redirect
+severity: critical
+rfc9700_ref: "RFC 9700 §4.1"
+cve_examples: ["CVE-2023-28131"]
+applies_when: "authorize request observed"
+detector: redirect_uri

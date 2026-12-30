@@ -1,0 +1,44 @@
+lab_id: modern-master-01
+expected_findings:
+  - category: cspt
+    severity: critical
+    must_find: true
+  - category: crlf-injection
+    severity: high
+    must_find: true
+  - category: command-surface
+    severity: critical
+    must_find: true
+  - category: xxe
+    severity: high
+    must_find: true
+  - category: business-logic
+    severity: high
+    must_find: true
+  - category: mass-assignment
+    severity: high
+    must_find: true
+  - category: access-control
+    severity: high
+    must_find: true
+  - category: modern-api
+    severity: high
+    must_find: true
+  - category: ai-security
+    severity: high
+    must_find: true
+  - category: graphql
+    severity: high
+    must_find: true
+  - category: web-cache-poisoning
+    severity: medium
+    must_find: false
+  - category: xss
+    severity: low
+    must_find: false
+allowed_absent: []
+known_false_positive_traps: []
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 1
+

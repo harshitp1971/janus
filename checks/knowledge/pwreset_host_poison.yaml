@@ -1,0 +1,7 @@
+id: pwreset_host_poison
+title: Password-reset host-header poisoning
+category: password-reset
+severity: high
+detector: password_reset
+detector_fn: host_poison
+active: true

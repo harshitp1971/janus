@@ -1,0 +1,10 @@
+id: code_binding_active
+title: Active OAuth client_id & PKCE code_verifier binding check
+category: oauth-code
+severity: critical
+rfc9700_ref: "RFC 9700 §4.2"
+detector: code_binding
+detector_fn: active
+applies_when: "authorize request observed"
+active: true
+

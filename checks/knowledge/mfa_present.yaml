@@ -1,0 +1,6 @@
+id: mfa_present
+title: MFA step present (manual bypass testing)
+category: mfa
+severity: info
+detector: otp_mfa
+detector_fn: mfa_present

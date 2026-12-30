@@ -1,0 +1,7 @@
+id: client_confusion
+title: Client/tenant confusion (aud mismatch)
+category: oauth-code
+severity: high
+applies_when: "id_token observed"
+detector: code_binding
+detector_fn: client_confusion

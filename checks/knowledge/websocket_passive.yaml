@@ -1,0 +1,8 @@
+id: websocket_passive
+title: WebSocket cleartext transport & token-in-URL leak (passive)
+category: websocket
+severity: medium
+rfc9700_ref: "OWASP WSTG-CLNT-10"
+detector: websocket_auth
+detector_fn: passive
+

@@ -1,0 +1,53 @@
+# Janus engagement guardrail (OPTIONAL) — an entity-level allowlist.
+#
+# Copy to config/engagement.yaml and fill in YOUR OWN test accounts:
+#   cp config/engagement.example.yaml config/engagement.yaml
+#
+# If config/engagement.yaml is ABSENT, enforcement is OFF (correct for offline
+# labs and localhost). When present, Janus blocks any outbound request carrying
+# a 24-hex Mongo ObjectId (or a listed id) that is NOT on the allowlist below —
+# a safety net against ever touching another user's data.
+#
+# EVERY VALUE BELOW IS A PLACEHOLDER. Never commit real program data.
+
+program: example-program
+program_url: "https://example.com/security/policy"   # the program's policy/scope URL
+
+scope_hosts:
+  - "app.example.com"
+  - "api.example.com"
+
+enforce: block        # block (raise on non-allowlisted id) | warn (audit only) | off
+
+# Your OWN test accounts, used for A-vs-B (horizontal/vertical) access-control
+# testing. Any key ending in `_id` is auto-added to the allowlist.
+test_entities:
+  account_a:
+    user_id: "000000000000000000000001"     # 24-hex ObjectId of your test user A
+    account_id: "000000000000000000000002"
+    email: "researcher-a@example.com"
+    role: "owner"
+  account_b:
+    user_id: "000000000000000000000003"     # your test user B (the "victim" you own)
+    account_id: "000000000000000000000004"
+    email: "researcher-b@example.com"
+    role: "owner"
+
+# Extra ids to allow, or ids to explicitly ignore (optional).
+allowed_ids: []
+ignore_ids: []
+
+# Operator reference only (no code reads these) — handy at triage time.
+focus_areas:
+  app.example.com:
+    - "Improper authentication / broken access control."
+    - "Privilege escalation beyond the account's role."
+
+rules:
+  - "Test ONLY hosts in scope_hosts and the entity ids listed above."
+  - "Respect rate limits; no DoS, no WAF / bot-detection bypass."
+  - "Private PoCs only; no public disclosure before a fix."
+
+out_of_scope_reports:
+  - "Missing security headers / best-practice-only findings without impact."
+  - "Self-XSS, clickjacking without a sensitive action, version/banner disclosure."

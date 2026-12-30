@@ -1,0 +1,6 @@
+id: otp_in_url
+title: OTP in URL
+category: mfa
+severity: medium
+detector: otp_mfa
+detector_fn: otp_in_url

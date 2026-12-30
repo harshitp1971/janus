@@ -1,0 +1,7 @@
+id: csrf_check
+title: Cookie-authenticated state change lacks anti-CSRF token or cookie defense
+category: csrf
+severity: medium
+rfc9700_ref: "OWASP WSTG-SESS-05"
+detector: csrf_check
+detector_fn: passive

@@ -1,0 +1,8 @@
+id: prototype_pollution_passive
+title: Prototype pollution sink/exception pattern (passive)
+category: prototype-pollution
+severity: low
+rfc9700_ref: "PortSwigger Prototype Pollution"
+detector: prototype_pollution
+detector_fn: passive
+

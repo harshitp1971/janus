@@ -1,0 +1,9 @@
+lab_id: portswigger-oauth-implicit-01
+expected_findings:
+  - category: account-linking
+    severity: critical
+    must_find: true
+    notes: "/authenticate trusts client-supplied email without binding it to the token"
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 1

@@ -1,0 +1,8 @@
+id: session_cookie_flags
+title: Session cookie missing security flags
+category: session
+severity: medium
+rfc9700_ref: "OWASP Session Management Cheat Sheet"
+applies_when: ""
+detector: session_mgmt
+detector_fn: cookie_flags

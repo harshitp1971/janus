@@ -1,0 +1,9 @@
+id: file_upload_active
+title: File upload IDOR & benign Content-Type mismatch validation check
+category: file-upload
+severity: medium
+rfc9700_ref: "OWASP WSTG-BUSL-08"
+detector: file_upload
+detector_fn: active
+active: true
+

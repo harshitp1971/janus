@@ -1,0 +1,8 @@
+id: sqli_passive
+title: SQL database error leak (passive)
+category: injection-sqli-nosqli
+severity: high
+rfc9700_ref: "OWASP WSTG-INPV-05"
+detector: sqli
+detector_fn: passive
+

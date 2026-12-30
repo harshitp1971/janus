@@ -1,0 +1,9 @@
+id: modern_api_passive
+title: Modern API & Next.js RSC/Server-Action/gRPC/SSE Surface Audit (Passive)
+category: modern-api
+severity: medium
+rfc9700_ref: "OWASP API Security / Next.js"
+applies_when: "has flows"
+detector: modern_api
+detector_fn: passive
+

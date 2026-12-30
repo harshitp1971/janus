@@ -1,0 +1,8 @@
+id: code_injection
+title: Authorization code injection / not bound to client
+category: oauth-code
+severity: high
+cve_examples: ["CVE-2026-32245"]
+applies_when: "id_token observed"
+detector: code_binding
+detector_fn: code_injection

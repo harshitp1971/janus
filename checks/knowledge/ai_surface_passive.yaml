@@ -1,0 +1,9 @@
+id: ai_surface_passive
+title: AI / LLM / RAG Endpoint & Prompt/Key Disclosure Audit (Passive)
+category: ai-security
+severity: medium
+rfc9700_ref: "OWASP LLM Top 10"
+applies_when: "has flows"
+detector: ai_surface
+detector_fn: passive
+

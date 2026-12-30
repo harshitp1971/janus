@@ -1,0 +1,9 @@
+id: deserialization_active
+title: Untrusted deserialization malformed-header parser confirmation check
+category: deserialization
+severity: critical
+rfc9700_ref: "OWASP Deserialization Cheat Sheet"
+detector: deserialization
+detector_fn: active
+active: true
+

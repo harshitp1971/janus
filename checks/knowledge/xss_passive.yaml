@@ -1,0 +1,8 @@
+id: xss_passive
+title: Multi-surface reflected, stored A/B, MIME-sniff & CSTI XSS checks (passive)
+category: xss
+severity: high
+rfc9700_ref: "OWASP WSTG-INPV-01"
+detector: xss
+detector_fn: passive
+enabled: true

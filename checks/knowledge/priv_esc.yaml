@@ -1,0 +1,6 @@
+id: priv_esc
+title: Vertical privilege escalation / forced browsing
+category: access-control
+severity: medium
+rfc9700_ref: "OWASP API5:2023 (BFLA)"
+detector: priv_esc

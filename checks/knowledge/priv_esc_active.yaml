@@ -1,0 +1,9 @@
+id: priv_esc_active
+title: Vertical Privilege Escalation — Read-Only User B Replay & Forced Browsing
+category: access-control
+severity: high
+rfc9700_ref: "OWASP API5:2023 (BFLA)"
+detector: priv_esc
+detector_fn: active
+active: true
+

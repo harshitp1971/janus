@@ -1,0 +1,24 @@
+id: xss_active
+title: Context-aware multi-surface XSS benign canary, mining, stored & CSTI probe
+category: xss
+severity: high
+rfc9700_ref: "OWASP WSTG-INPV-01"
+detector: xss
+detector_fn: active
+active: true
+enabled: true
+max_params: 20
+surfaces:
+  - query
+  - mining
+  - path
+  - headers
+  - cookie
+  - post
+  - upload
+  - csti
+  - blind_surface
+  - dom_active
+follow_up_probes: true
+probe_post: true
+verify_browser: false

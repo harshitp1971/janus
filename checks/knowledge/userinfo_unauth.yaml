@@ -1,0 +1,8 @@
+id: userinfo_unauth
+title: Unauthenticated UserInfo endpoint
+category: oauth-userinfo
+severity: high
+cve_examples: ["CVE-2026-1180"]
+applies_when: "id_token observed"
+detector: userinfo
+active: true

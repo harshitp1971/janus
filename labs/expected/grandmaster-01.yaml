@@ -1,0 +1,64 @@
+lab_id: grandmaster-01
+expected_findings:
+  - category: injection-sqli-nosqli
+    severity: high
+    must_find: true
+  - category: ssti
+    severity: critical
+    must_find: true
+  - category: path-traversal
+    severity: critical
+    must_find: true
+  - category: xxe
+    severity: high
+    must_find: true
+  - category: websocket
+    severity: high
+    must_find: true
+  - category: prototype-pollution
+    severity: high
+    must_find: true
+  - category: business-logic
+    severity: high
+    must_find: true
+  - category: deserialization
+    severity: critical
+    must_find: true
+  - category: account-linking
+    severity: critical
+    must_find: true
+  - category: password-reset
+    severity: high
+    must_find: true
+  - category: host-header-injection
+    severity: medium
+    must_find: false
+  - category: web-cache-poisoning
+    severity: medium
+    must_find: false
+  - category: cors
+    severity: low
+    must_find: false
+  - category: mass-assignment
+    severity: low
+    must_find: false
+  - category: csrf
+    severity: low
+    must_find: false
+  - category: xss
+    severity: low
+    must_find: false
+  - category: open-redirect
+    severity: low
+    must_find: false
+  - category: nosqli
+    severity: low
+    must_find: false
+  - category: access-control
+    severity: low
+    must_find: false
+allowed_absent: []
+known_false_positive_traps: []
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 1

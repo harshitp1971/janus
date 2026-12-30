@@ -1,0 +1,9 @@
+id: cspt_active
+title: Active Client-Side Path Traversal & Cache Deception ATO verification
+category: cspt
+severity: critical
+rfc9700_ref: "OWASP WSTG-ATHZ-01 / CWE-22 / CWE-524"
+detector: cspt
+detector_fn: active
+active: true
+

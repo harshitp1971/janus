@@ -1,0 +1,8 @@
+id: graphql_auth
+title: GraphQL introspection, unauthenticated access & batching rate-limit surface
+category: graphql
+severity: medium
+rfc9700_ref: "OWASP API4 / API9"
+detector: graphql_auth
+active: true
+

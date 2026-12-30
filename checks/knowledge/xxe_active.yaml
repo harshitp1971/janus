@@ -1,0 +1,9 @@
+id: xxe_active
+title: XML External Entity / DTD entity expansion check
+category: xxe
+severity: high
+rfc9700_ref: "OWASP XXE Prevention"
+detector: xxe
+detector_fn: active
+active: true
+

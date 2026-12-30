@@ -1,0 +1,10 @@
+id: jwt_active
+title: Active Bearer JWT alg:none verification
+category: jwt
+severity: critical
+rfc9700_ref: "RFC 8725 (JWT BCP)"
+applies_when: "jwt observed"
+detector: jwt_checks
+detector_fn: active
+active: true
+

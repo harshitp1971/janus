@@ -1,0 +1,8 @@
+id: file_upload_passive
+title: File upload surface, filename retention & unsafe serving headers (passive)
+category: file-upload
+severity: medium
+rfc9700_ref: "OWASP WSTG-BUSL-08"
+detector: file_upload
+detector_fn: passive
+

@@ -1,0 +1,10 @@
+id: oauth_code_replay_active
+title: Active OAuth authorization code replay verification
+category: oauth-code
+severity: high
+rfc9700_ref: "RFC 9700 §4.2"
+applies_when: "authorize request observed"
+detector: lifecycle
+detector_fn: active
+active: true
+

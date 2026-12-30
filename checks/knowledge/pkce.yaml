@@ -1,0 +1,9 @@
+id: oauth_pkce
+title: PKCE missing / downgrade
+category: oauth-pkce
+severity: high
+rfc9700_ref: "RFC 9700 §2.1.1"
+cve_examples: ["GHSA-mrx3-gxjx-hjqj"]
+applies_when: "authorize request observed"
+detector: oauth_params
+detector_fn: pkce

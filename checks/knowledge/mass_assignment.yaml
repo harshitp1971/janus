@@ -1,0 +1,6 @@
+id: mass_assignment
+title: Mass-assignment surface (privileged field injection)
+category: mass-assignment
+severity: medium
+rfc9700_ref: "OWASP API6:2023 (Mass Assignment)"
+detector: mass_assignment

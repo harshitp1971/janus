@@ -1,0 +1,10 @@
+id: bopla_active
+title: BOPLA — Active Field Projection & Sparse Fieldset Exposure Check
+category: mass-assignment
+severity: high
+rfc9700_ref: "OWASP API3:2023 (BOPLA)"
+applies_when: "has flows"
+detector: bopla
+detector_fn: active
+active: true
+

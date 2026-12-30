@@ -1,0 +1,9 @@
+id: oauth_mixup
+title: Mix-up / confused deputy (iss validation)
+category: oauth-mixup
+severity: medium
+rfc9700_ref: "RFC 9207 (iss), RFC 9700 §4.4"
+cve_examples: []
+applies_when: "id_token observed"
+detector: oauth_params
+detector_fn: mixup

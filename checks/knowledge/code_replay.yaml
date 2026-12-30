@@ -1,0 +1,8 @@
+id: oauth_code_replay
+title: Authorization code replay
+category: oauth-code
+severity: medium
+rfc9700_ref: "RFC 9700 §4.2"
+applies_when: "authorize request observed"
+detector: lifecycle
+detector_fn: code_replay

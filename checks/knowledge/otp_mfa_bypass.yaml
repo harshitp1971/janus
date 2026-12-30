@@ -1,0 +1,8 @@
+id: mfa_step_skip
+title: MFA step-skip surface
+category: mfa
+severity: medium
+rfc9700_ref: "OWASP WSTG-ATHN-11"
+detector: otp_mfa
+detector_fn: step_skip
+

@@ -1,0 +1,10 @@
+id: scope_consent_active
+title: Active OAuth scope escalation and prompt=none consent bypass check
+category: oauth-scope
+severity: critical
+rfc9700_ref: "RFC 6749 §3.3 / RFC 9700"
+detector: scope_consent
+detector_fn: active
+applies_when: "authorize request observed"
+active: true
+

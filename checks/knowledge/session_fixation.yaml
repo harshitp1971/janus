@@ -1,0 +1,7 @@
+id: session_fixation
+title: Session fixation (id not regenerated on login)
+category: session
+severity: high
+rfc9700_ref: "OWASP Session Management"
+detector: session_mgmt
+detector_fn: fixation

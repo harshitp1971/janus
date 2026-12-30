@@ -1,0 +1,7 @@
+id: webauthn_checks
+title: WebAuthn / Passkeys & legacy fallback downgrade surface
+category: webauthn
+severity: medium
+rfc9700_ref: "W3C WebAuthn"
+detector: webauthn_checks
+

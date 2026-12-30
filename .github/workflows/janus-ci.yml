@@ -1,0 +1,49 @@
+name: Janus Security CI Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Janus dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Run Janus test suite
+        run: .venv/bin/pytest -q
+
+      - name: Evaluate differential SARIF PR gate (when artifacts exist)
+        if: ${{ hashFiles('runs/latest/report.sarif') != '' }}
+        run: |
+          BASELINE_ARG=""
+          if [ -f "runs/baseline/report.sarif" ]; then
+            BASELINE_ARG="--baseline runs/baseline/report.sarif"
+          fi
+          .venv/bin/python main.py ci \
+            --sarif runs/latest/report.sarif \
+            $BASELINE_ARG \
+            --fail-on critical,high \
+            --only-verified \
+            --github-annotations \
+            --markdown-out runs/latest/ci_gate.md
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: ${{ always() && hashFiles('runs/latest/report.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: runs/latest/report.sarif
+

@@ -1,0 +1,8 @@
+id: race_conditions
+title: Race condition on single-use token / OTP / coupon endpoint
+category: race-conditions
+severity: high
+rfc9700_ref: "PortSwigger Race Conditions"
+detector: race_conditions
+active: true
+

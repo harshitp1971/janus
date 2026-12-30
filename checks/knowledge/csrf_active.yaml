@@ -1,0 +1,9 @@
+id: csrf_active
+title: Anti-CSRF token validation, session binding, Content-Type downgrade & Fetch Metadata audit
+category: csrf
+severity: high
+rfc9700_ref: "OWASP WSTG-SESS-05"
+detector: csrf_check
+detector_fn: active
+active: true
+

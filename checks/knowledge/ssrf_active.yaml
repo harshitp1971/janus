@@ -1,0 +1,9 @@
+id: ssrf_oob_active
+title: SSRF Out-of-Band callback verification on URL parameters
+category: ssrf
+severity: high
+rfc9700_ref: "OWASP API7:2023 (SSRF)"
+detector: ssrf_surface
+detector_fn: active
+active: true
+

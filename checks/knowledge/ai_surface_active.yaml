@@ -1,0 +1,10 @@
+id: ai_surface_active
+title: AI / LLM — Unauth Access, Cross-Tenant RAG Leak & Tool SSRF Check
+category: ai-security
+severity: high
+rfc9700_ref: "OWASP LLM Top 10"
+applies_when: "has flows"
+detector: ai_surface
+detector_fn: active
+active: true
+

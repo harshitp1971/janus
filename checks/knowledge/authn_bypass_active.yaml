@@ -1,0 +1,10 @@
+id: oauth_authn_bypass_active
+title: Active OAuth identity-assertion swap probe
+category: account-linking
+severity: critical
+rfc9700_ref: "OIDC Core §3.1.3.7"
+cve_examples: ["GHSA-g38m-r43w-p2q7"]
+detector: authn_bypass
+detector_fn: active
+active: true
+

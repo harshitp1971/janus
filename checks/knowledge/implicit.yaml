@@ -1,0 +1,8 @@
+id: oauth_implicit
+title: Implicit flow (token in URL)
+category: oauth-flow
+severity: medium
+rfc9700_ref: "RFC 9700 §2.1.2"
+applies_when: "authorize request observed"
+detector: oauth_params
+detector_fn: implicit

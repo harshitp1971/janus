@@ -1,0 +1,8 @@
+id: command_surface_passive
+title: Passive OS subprocess error leak & command-sink surface discovery
+category: command-surface
+severity: low
+rfc9700_ref: "OWASP WSTG-INPV-12 / CWE-78"
+detector: command_surface
+detector_fn: passive
+

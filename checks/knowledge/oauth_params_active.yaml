@@ -1,0 +1,10 @@
+id: oauth_params_active
+title: Active OAuth PKCE & state omission verification
+category: oauth-pkce
+severity: high
+rfc9700_ref: "RFC 9700 §2.1.1"
+applies_when: "authorize request observed"
+detector: oauth_params
+detector_fn: active
+active: true
+

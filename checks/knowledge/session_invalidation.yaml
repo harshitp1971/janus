@@ -1,0 +1,7 @@
+id: session_invalidation
+title: Session not invalidated on logout
+category: session
+severity: high
+rfc9700_ref: "RFC 9700 §4.14 (session management)"
+applies_when: "two users captured"
+detector: session_invalidation

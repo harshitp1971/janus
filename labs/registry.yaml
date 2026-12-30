@@ -1,0 +1,95 @@
+# Catalogue of labs/CTFs Janus is tested against. See TESTING.md.
+
+- id: local-oauth-01
+  name: "Local vulnerable OAuth app (offline)"
+  platform: custom
+  category: [idor, oauth-redirect, oauth-csrf, jwt]
+  base_url: "http://127.0.0.1:5000"
+  access: local
+  setup: "python labs/local_oauth/app.py"
+  difficulty: easy
+  added_by: builtin
+  expected: labs/expected/local-oauth-01.yaml
+
+# Add PortSwigger / crAPI / VAmPI labs here as you register them, e.g.:
+# - id: portswigger-oauth-01
+#   name: "OAuth account hijacking via redirect_uri"
+#   platform: portswigger
+#   category: [oauth-redirect]
+#   base_url: "https://<id>.web-security-academy.net"
+#   access: external
+#   expected: labs/expected/portswigger-oauth-01.yaml
+
+- id: portswigger-userenum-01
+  name: "Username enumeration via different responses"
+  platform: portswigger
+  category: [auth-enumeration, credential-bruteforce]
+  base_url: "https://0ad600c703a192ab808bfd9d006b005b.web-security-academy.net"
+  login_url: "/login"
+  access: external
+  capability: credential_attack          # solved by engine/credential_attack.py
+  difficulty: apprentice
+  added_by: live-run
+  solved: true
+  result: "autodiscover : 777777"
+  expected: labs/expected/portswigger-userenum-01.yaml
+
+- id: portswigger-oauth-implicit-01
+  name: "Authentication bypass via OAuth implicit flow"
+  platform: portswigger
+  category: [account-linking, oauth-flow]
+  base_url: "https://0abd00e3038e8e7680c680a0000800cd.web-security-academy.net"
+  access: external
+  capability: authn_bypass
+  difficulty: apprentice
+  added_by: live-run
+  solved: true
+  result: "logged in as carlos via /authenticate email swap"
+  expected: labs/expected/portswigger-oauth-implicit-01.yaml
+
+- id: portswigger-oidc-ssrf-01
+  name: "SSRF via OpenID dynamic client registration"
+  platform: portswigger
+  category: [ssrf, oauth-registration]
+  base_url: "https://0a8a00e504d8234680a1a80a00be00bc.web-security-academy.net"
+  oauth_server: "https://oauth-0a230061046b2356808ea627021f0092.oauth-server.net"
+  access: external
+  capability: oidc_ssrf
+  difficulty: practitioner
+  added_by: live-run
+  solved: true
+  result: "stole AWS SecretAccessKey via logo_uri SSRF to 169.254.169.254"
+  expected: labs/expected/portswigger-oidc-ssrf-01.yaml
+
+- id: advanced-auth-01
+  name: "Advanced multi-vuln auth/API/web lab (offline)"
+  platform: custom
+  category: [jwt, nosqli, access-control, cors, open-redirect, xss, mass-assignment, csrf, web-cache-poisoning]
+  base_url: "http://127.0.0.1:5001"
+  access: local
+  setup: "python labs/advanced_auth/app.py"
+  difficulty: practitioner
+  added_by: builtin
+  expected: labs/expected/advanced-auth-01.yaml
+
+- id: grandmaster-01
+  name: "Grandmaster 10-engine multi-class lab (SQLi, SSTI, Traversal, XXE, WS, PP, BizLogic, Deser, AuthN, Reset)"
+  platform: custom
+  category: [injection-sqli-nosqli, ssti, path-traversal, xxe, websocket, prototype-pollution, business-logic, deserialization, account-linking, password-reset]
+  base_url: "http://127.0.0.1:5002"
+  access: local
+  setup: "python labs/grandmaster_lab/app.py"
+  difficulty: hard
+  added_by: builtin
+  expected: labs/expected/grandmaster-01.yaml
+
+- id: modern-master-01
+  name: "Modern Master 10-engine lab (CSPT, CRLF, Cmd, XXE JSON->XML, BizLogic, MassAssign, PrivEsc, Next.js, AI, GraphQL)"
+  platform: custom
+  category: [cspt, crlf-injection, command-surface, xxe, business-logic, mass-assignment, access-control, modern-api, ai-security, graphql]
+  base_url: "http://127.0.0.1:5003"
+  access: local
+  setup: "python labs/modern_master_lab/app.py"
+  difficulty: hard
+  added_by: builtin
+  expected: labs/expected/modern-master-01.yaml

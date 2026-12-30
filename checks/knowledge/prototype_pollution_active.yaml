@@ -1,0 +1,9 @@
+id: prototype_pollution_active
+title: Server-side & query Prototype Pollution non-destructive gadget probe
+category: prototype-pollution
+severity: high
+rfc9700_ref: "PortSwigger Prototype Pollution"
+detector: prototype_pollution
+detector_fn: active
+active: true
+

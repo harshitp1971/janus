@@ -1,0 +1,9 @@
+id: otp_mfa_active
+title: Active MFA step-skip, OTP type-confusion & rate-limit bypass checks
+category: mfa
+severity: high
+rfc9700_ref: "OWASP WSTG-ATHN-11"
+detector: otp_mfa
+detector_fn: active
+active: true
+

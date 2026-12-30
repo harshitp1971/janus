@@ -1,0 +1,21 @@
+{
+  "manifest_version": 2,
+  "name": "Janus Bridge",
+  "version": "0.1.0",
+  "description": "On click, send the current page's DOM / localStorage / fragment to Janus running on localhost. Nothing is sent without a click; data goes only to 127.0.0.1.",
+  "permissions": [
+    "activeTab",
+    "http://127.0.0.1:8099/*"
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Janus — capture page"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+id: ssrf_surface
+title: SSRF URL-parameter surface discovery
+category: ssrf
+severity: info
+rfc9700_ref: "OWASP API7:2023 (SSRF)"
+detector: ssrf_surface
+

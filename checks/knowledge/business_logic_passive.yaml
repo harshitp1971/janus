@@ -1,0 +1,8 @@
+id: business_logic_passive
+title: Business logic negative financial/quantity input accepted (passive)
+category: business-logic
+severity: high
+rfc9700_ref: "OWASP WSTG-BUSL"
+detector: business_logic
+detector_fn: passive
+

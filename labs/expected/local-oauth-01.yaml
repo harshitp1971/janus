@@ -1,0 +1,32 @@
+lab_id: local-oauth-01
+expected_findings:
+  - category: access-control        # IDOR on /api/user/<id>
+    severity: high
+    must_find: true
+    notes: "GET /api/user/<id> returns any user's data"
+  - category: oauth-csrf            # missing state
+    severity: high
+    must_find: true
+  - category: oauth-redirect        # open redirect_uri
+    severity: critical
+    must_find: true
+  - category: account-linking       # nOAuth: email_verified=false in id_token
+    severity: critical
+    must_find: false                # nice-to-have (passive, low confidence)
+  - category: jwt
+    severity: high
+    must_find: false
+  - category: oauth-pkce           # lab omits PKCE (real, nice-to-have)
+    severity: high
+    must_find: false
+  - category: oauth-mixup          # id_token has no iss (real, nice-to-have)
+    severity: medium
+    must_find: false
+  - category: oauth-flow           # implicit-flow detector may or may not apply
+    severity: medium
+    must_find: false
+allowed_absent: []
+known_false_positive_traps: []
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 2

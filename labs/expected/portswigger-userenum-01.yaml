@@ -1,0 +1,14 @@
+lab_id: portswigger-userenum-01
+expected_findings:
+  - category: auth-enumeration
+    severity: medium
+    must_find: true
+    notes: "login returns different responses for valid vs invalid usernames"
+  - category: credential-bruteforce
+    severity: high
+    must_find: true
+    notes: "enumerated user's password is brute-forceable from a list"
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 0
+# Solved live: username=autodiscover, password=777777 (PortSwigger: 'Solved')

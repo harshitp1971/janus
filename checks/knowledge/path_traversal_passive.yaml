@@ -1,0 +1,8 @@
+id: path_traversal_passive
+title: Filesystem path error stack disclosure (passive)
+category: path-traversal
+severity: medium
+rfc9700_ref: "OWASP WSTG-ATHZ-01"
+detector: path_traversal
+detector_fn: passive
+

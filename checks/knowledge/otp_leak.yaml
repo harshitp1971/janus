@@ -1,0 +1,6 @@
+id: otp_leak
+title: OTP leaked in response
+category: mfa
+severity: critical
+detector: otp_mfa
+detector_fn: otp_leak

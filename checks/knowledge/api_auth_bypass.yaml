@@ -1,0 +1,9 @@
+id: api_auth_bypass
+title: Active BFLA, Path Normalization & Header URL Override Bypass
+category: access-control
+severity: high
+rfc9700_ref: "OWASP API5:2023 (BFLA)"
+applies_when: "has flows"
+detector: api_auth_bypass
+active: true
+

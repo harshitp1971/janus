@@ -1,0 +1,10 @@
+id: oauth_native_active
+title: Native/Desktop OAuth — Loopback Port/Host & Custom Scheme Hijack Check
+category: oauth-native
+severity: high
+rfc9700_ref: "RFC 8252"
+applies_when: "has flows"
+detector: oauth_native
+detector_fn: active
+active: true
+

@@ -1,0 +1,9 @@
+id: command_surface_active
+title: Active OS command injection, filter-bypass & argument-injection verification
+category: command-surface
+severity: critical
+rfc9700_ref: "OWASP WSTG-INPV-12 / CWE-78 / CWE-88"
+detector: command_surface
+detector_fn: active
+active: true
+

@@ -1,0 +1,10 @@
+id: modern_api_active
+title: Modern API — Next.js Server Action, RSC Flight Leak, gRPC-Web & SSE Auth Check
+category: modern-api
+severity: high
+rfc9700_ref: "OWASP API Security / Next.js"
+applies_when: "has flows"
+detector: modern_api
+detector_fn: active
+active: true
+

@@ -1,0 +1,49 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ---- Secrets & environment ----
+.env
+.env.*
+!.env.example
+
+# ---- Engagement / scope (operator-specific; copy from the *.example files) ----
+config/scope.txt
+config/scope_*.txt
+config/engagement.yaml
+config/engagement_*.yaml
+
+# ---- Run artifacts & captured traffic (NEVER commit target data) ----
+runs/
+*.mitm
+
+# ---- Learning / memory (operator-specific; may contain target signatures) ----
+learning/memory.jsonl
+learning/discovered_methods.md
+learning/targets/
+
+# ---- Benchmarks / ledgers ----
+benchmark/ledger.jsonl
+
+# ---- Auto-generated / auto-installed ----
+agent/_staging/*
+!agent/_staging/.gitkeep
+checks/knowledge/_candidates/*
+!checks/knowledge/_candidates/.gitkeep
+config/payloads/_installed/
+tools/_installed/
+jwt_tool/
+
+# ---- Built artifacts ----
+*.xpi
+
+# ---- Editor / OS / local tooling ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/

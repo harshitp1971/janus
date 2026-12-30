@@ -1,0 +1,9 @@
+id: saml_active
+title: Active SAML signature stripping and SignatureValue tamper checks
+category: saml
+severity: critical
+rfc9700_ref: "OWASP WSTG-ATHN-12"
+detector: saml_checks
+detector_fn: active
+active: true
+

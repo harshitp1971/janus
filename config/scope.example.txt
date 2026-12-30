@@ -1,0 +1,16 @@
+# Janus scope — in-scope hosts (the HARD gate). One entry per line.
+#
+# Copy this file, then edit:   cp config/scope.example.txt config/scope.txt
+#
+# List ONLY hosts you are authorized to test: your own applications, the
+# bundled offline labs, CTF targets, or a bug-bounty program whose policy
+# explicitly permits automated testing. Any out-of-scope request is dropped,
+# logged, and never sent.
+
+localhost
+127.0.0.1
+
+# --- examples (uncomment / replace with your authorized scope) ---
+# app.example.com
+# api.example.com
+# *.web-security-academy.net      # PortSwigger Web Security Academy labs

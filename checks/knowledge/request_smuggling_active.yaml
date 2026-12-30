@@ -1,0 +1,9 @@
+id: request_smuggling_active
+title: HTTP/1.1 CL.TE request smuggling safe timing differential check
+category: http-smuggling
+severity: high
+rfc9700_ref: "PortSwigger HTTP Request Smuggling"
+detector: request_smuggling
+detector_fn: active
+active: true
+

@@ -1,0 +1,7 @@
+id: prompt_none
+title: Silent auth / consent bypass (prompt=none)
+category: oauth-scope
+severity: medium
+applies_when: "id_token observed"
+detector: scope_consent
+detector_fn: prompt_none

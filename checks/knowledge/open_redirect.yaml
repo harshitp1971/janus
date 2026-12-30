@@ -1,0 +1,8 @@
+id: open_redirect
+title: Open Redirect on redirect/next/return parameters
+category: open-redirect
+severity: medium
+rfc9700_ref: "OWASP WSTG-CLNT-04"
+detector: open_redirect
+active: true
+

@@ -1,0 +1,8 @@
+id: jwt_checks
+title: JWT / id_token weaknesses
+category: jwt
+severity: high
+rfc9700_ref: "RFC 8725 (JWT BCP)"
+cve_examples: ["CVE-2025-27371"]
+applies_when: "id_token observed"
+detector: jwt_checks

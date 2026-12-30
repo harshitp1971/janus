@@ -1,0 +1,8 @@
+id: deserialization_passive
+title: Serialized object signature / deserialization stack disclosure (passive)
+category: deserialization
+severity: high
+rfc9700_ref: "OWASP Deserialization Cheat Sheet"
+detector: deserialization
+detector_fn: passive
+

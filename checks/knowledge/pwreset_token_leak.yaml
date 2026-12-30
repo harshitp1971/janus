@@ -1,0 +1,6 @@
+id: pwreset_token_leak
+title: Password-reset token leaked in response
+category: password-reset
+severity: high
+detector: password_reset
+detector_fn: token_leak

@@ -1,0 +1,44 @@
+lab_id: advanced-auth-01
+expected_findings:
+  - category: jwt
+    severity: critical
+    must_find: true
+  - category: nosqli
+    severity: critical
+    must_find: true
+  - category: access-control
+    severity: high
+    must_find: true
+  - category: cors
+    severity: high
+    must_find: true
+  - category: open-redirect
+    severity: medium
+    must_find: true
+  - category: xss
+    severity: high
+    must_find: true
+  - category: mass-assignment
+    severity: high
+    must_find: true
+  - category: csrf
+    severity: high
+    must_find: true
+  - category: web-cache-poisoning
+    severity: high
+    must_find: true
+  - category: headers
+    severity: low
+    must_find: false
+  - category: host-header-injection
+    severity: medium
+    must_find: false
+  - category: session
+    severity: low
+    must_find: false
+allowed_absent: []
+known_false_positive_traps: []
+solve_criteria:
+  require_all_must_find: true
+  max_false_positives: 1
+

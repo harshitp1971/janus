@@ -1,0 +1,6 @@
+id: pwreset_token_url
+title: Password-reset token in URL
+category: password-reset
+severity: medium
+detector: password_reset
+detector_fn: token_in_url

@@ -1,0 +1,8 @@
+id: xxe_passive
+title: XML parser error stack disclosure (passive)
+category: xxe
+severity: low
+rfc9700_ref: "OWASP XXE Prevention"
+detector: xxe
+detector_fn: passive
+

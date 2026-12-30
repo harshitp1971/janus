@@ -1,0 +1,9 @@
+id: noauth_email_claim
+title: nOAuth — unverified email claim trust
+category: account-linking
+severity: critical
+rfc9700_ref: "OIDC Core §5.7 (claim verification)"
+cve_examples: ["GHSA-g38m-r43w-p2q7"]
+applies_when: "id_token observed"
+detector: oauth_params
+detector_fn: noauth

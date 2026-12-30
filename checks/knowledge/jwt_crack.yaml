@@ -1,0 +1,7 @@
+id: jwt_crack
+title: JWT weak HS256 secret (forgeable)
+category: jwt
+severity: critical
+rfc9700_ref: "RFC 8725 (JWT BCP)"
+applies_when: "id_token observed"
+detector: jwt_crack

@@ -1,0 +1,7 @@
+id: idor_ato
+title: IDOR / horizontal account takeover
+category: access-control
+severity: high
+rfc9700_ref: "OWASP API1:2023 (BOLA)"
+applies_when: "two users captured"
+detector: idor_ato

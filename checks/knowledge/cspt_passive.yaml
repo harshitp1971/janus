@@ -1,0 +1,8 @@
+id: cspt_passive
+title: Passive Client-Side Path Traversal source-to-API-path flow correlation
+category: cspt
+severity: medium
+rfc9700_ref: "OWASP WSTG-ATHZ-01 / CWE-22 / CWE-352"
+detector: cspt
+detector_fn: passive
+
