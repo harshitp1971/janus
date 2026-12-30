@@ -10,6 +10,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Relicensed from MIT to **GNU GPL-3.0** (copyleft; contributions inbound = outbound).
 
 ### Added
+- Agent autonomy: **ffuf content-discovery** wired to the bundled `directories.txt`,
+  and **CVE-aware research** (recent CVEs for the target's frameworks) folded into the
+  strategy ladder — additive, within the allowlist + scope-gate + audit + operator-approval
+  rails (no rewrite of the tested ReAct/strategy core).
 - Expanded the methodology knowledge base to **55 playbooks** (RAG-ingested):
   - Deepened AI/LLM-RAG-agent security (OWASP LLM Top 10 2025), XXE, insecure
     deserialization, secrets/source-map exposure, and modern-API surfaces (incl.

@@ -265,21 +265,37 @@ def research_for_strategy(category: str, target_sig: str, failed_methods: list[s
     Returns a list of new method name strings that can be added to the ladder.
     """
     results = search_techniques(category, target_sig, failed_methods)
-    if not results:
-        return []
+    methods: list[str] = []
+    if results:
+        if llm and hasattr(llm, "json") and llm.available():
+            snippets = "\n".join(f"- {r.title}: {r.snippet}" for r in results[:5])
+            extracted = llm.json(
+                "You are a security researcher. Extract NEW concrete attack method names "
+                "from these web search results. Each method should be a short snake_case slug. "
+                "Respond ONLY as JSON: {\"methods\":[\"method_name_1\",\"method_name_2\"]}",
+                f"Category: {category}\nTarget: {target_sig}\n"
+                f"Already tried: {(failed_methods or [])[:5]}\n\nSearch results:\n{snippets}",
+                max_tokens=300,
+            )
+            if isinstance(extracted, dict):
+                methods = [str(m).strip() for m in (extracted.get("methods") or []) if str(m).strip()][:5]
+        if not methods:
+            methods = [r.title[:60] for r in results[:3]]
 
-    if llm and hasattr(llm, "json") and llm.available():
-        snippets = "\n".join(f"- {r.title}: {r.snippet}" for r in results[:5])
-        extracted = llm.json(
-            "You are a security researcher. Extract NEW concrete attack method names "
-            "from these web search results. Each method should be a short snake_case slug. "
-            "Respond ONLY as JSON: {\"methods\":[\"method_name_1\",\"method_name_2\"]}",
-            f"Category: {category}\nTarget: {target_sig}\n"
-            f"Already tried: {failed_methods[:5]}\n\nSearch results:\n{snippets}",
-            max_tokens=300,
-        )
-        if isinstance(extracted, dict):
-            return [str(m).strip() for m in (extracted.get("methods") or []) if str(m).strip()][:5]
+    # CVE-aware: pull recent CVEs for the target's real framework/tech tokens.
+    # Skip generic surface tags and waf:/jwt markers. Offline (no API/network) -> no-op.
+    _GENERIC = {
+        "generic", "html", "post", "ab", "js", "dom", "cookie", "oauth", "jwt",
+        "saml", "webauthn", "mfa", "reset", "upload", "admin", "idor", "ssrf",
+        "sqli", "graphql", "cache", "takeover", "ws", "xml", "traversal",
+        "commerce", "deser", "style", "xsleak", "h2", "cspt", "dpop",
+    }
+    for tech in [t.strip() for t in (target_sig or "").split(",") if t.strip()][:3]:
+        if tech in _GENERIC or ":" in tech or tech.startswith(("jwt", "bearer_jwt")):
+            continue
+        for cve in search_cves(tech)[:2]:
+            slug = (cve.title.split(":", 1)[0].strip())[:60]
+            if slug and slug not in methods:
+                methods.append(slug)
 
-    # Fallback: return titles as rough method hints
-    return [r.title[:60] for r in results[:3]]
+    return methods[:8]

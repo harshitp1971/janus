@@ -851,6 +851,27 @@ class PlannedRun:
     notes: str = ""
 
 
+DIRECTORIES_WORDLIST = "config/payloads/directories.txt"
+
+
+def build_content_discovery_commands(base_url: str,
+                                     wordlist: str = DIRECTORIES_WORDLIST) -> dict[str, list[str]]:
+    """ffuf hidden-content discovery using the bundled high-signal directory wordlist.
+
+    Rate-limited and non-recursive; output is parsed by `_parse_output` (ffuf shape).
+    The returned argv passes `sanitize_cli_argv` (allowlisted `ffuf`, in-scope `-u`,
+    no `-o`/pipes), so it runs only through the gated, scope-checked exec path.
+    """
+    u = (base_url or "").rstrip("/") + "/FUZZ"
+    return {
+        "ffuf_content_discovery": [
+            "ffuf", "-u", u, "-w", wordlist,
+            "-mc", "200,204,301,302,307,401,403",
+            "-ac", "-t", "20", "-rate", "50", "-s",
+        ],
+    }
+
+
 def plan_for(vuln_class: str) -> PlannedRun:
     resolved = _CHAIN_ALIASES.get(vuln_class, vuln_class)
     stages = CHAINS.get(resolved) or []
@@ -1000,6 +1021,7 @@ def llm_plan_cli_commands(
         f"Allowed binaries ONLY: {sorted(ALLOWED_CLI_BINARIES)}.\n"
         f"Currently installed tools: {avail_tools}; installable tools: {installable}.\n"
         f"Target MUST stay strictly under base_url={base_url!r}. Never use shell pipes, redirects, or -o output flags.\n"
+        "For hidden-content discovery, use: ffuf -u <base>/FUZZ -w config/payloads/directories.txt -mc 200,301,302,401,403 -ac -s.\n"
         'Respond ONLY with JSON: {"commands":[{"tool":"httpx","argv":["httpx","-u","...","-silent","-json"],"category":"recon","reason":"..."}]}'
     )
     prompt = json.dumps({

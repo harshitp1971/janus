@@ -537,6 +537,11 @@ class PentestAgent:
                                 if cmd_res.ok:
                                     planned_ran += 1
                                     self._ingest_cli_tool_results(cmd_spec["category"], cmd_res.data, endpoints)
+                            for _cd_argv in cli_expert.build_content_discovery_commands(self.base_url).values():
+                                _cd_res = self.tools.run_planned_command(_cd_argv, reason="content discovery (directories.txt)")
+                                if _cd_res.ok:
+                                    planned_ran += 1
+                                    self._ingest_cli_tool_results("access-control", _cd_res.data, endpoints)
                         obs = {"cli_ok": tr.ok, "planned_cli_ran": planned_ran, "note": tr.note}
                     elif "report" in task:
                         obs = {"report_deferred": True}
