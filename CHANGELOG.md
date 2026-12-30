@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to Janus are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project aims to
+follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] — 2026-12-30
+
+Initial public release.
+
+### Added
+- **Human-in-the-loop capture** — mitmproxy addon with dual-account (`A`/`B`)
+  flow splitting, Chrome launcher, a live watcher, and a browser-extension
+  bridge for DOM / localStorage capture.
+- **Adaptive multi-wave recon** — Wayback/gau, httpx live-check, katana JS crawl,
+  JS & SourceMap analysis, OpenAPI/GraphQL spec discovery, subdomain mapping,
+  and an optional headless Playwright SPA crawl.
+- **52 detector modules** and **105 declarative YAML knowledge signatures**
+  across OAuth/OIDC/SAML/JWT/WebAuthn/session/MFA auth, access control and
+  business logic, and injection/parser/infrastructure classes (SQLi, NoSQLi,
+  SSTI, XSS, SSRF, XXE, CSRF, CORS, request smuggling, and more).
+- **28-rule exploit-chain correlator** plus unified post-processing (grounding,
+  confidence calibration, dedup, INFO triage, and reproducible `curl` PoCs).
+- **Optional multi-provider agent orchestrator** (Anthropic, OpenAI-compatible,
+  Gemini, Ollama); the deterministic core runs with zero LLM keys.
+- **Reporting** in Markdown, JSON, interactive HTML, and SARIF v2.1.0, with a
+  CI/CD differential SARIF PR gate (`janus ci`).
+- **Safety** — hard scope gate, engagement-ID allowlist, rate limiting with no
+  evasion, and append-only audit logging.
+- Four offline vulnerable labs with ground-truth benchmarks and a 287-test suite.
+
+[Unreleased]: https://github.com/<your-username>/janus/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/<your-username>/janus/releases/tag/v0.1.0

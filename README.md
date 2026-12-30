@@ -1,5 +1,7 @@
 # Janus
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Detectors](https://img.shields.io/badge/detectors-52-brightgreen.svg) ![Signatures](https://img.shields.io/badge/signatures-105-brightgreen.svg) ![Tests](https://img.shields.io/badge/tests-287-brightgreen.svg) ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+
 Human-in-the-loop, AI-assisted **Auth / OAuth / API / Web** security assessment engine.
 You drive the browser login so MFA/CAPTCHA/anti-bot checks stay clean; Janus captures dual-account (`A` / `B`) HTTP traffic, maps the attack surface with adaptive multi-wave recon, runs negative-controlled active and passive checks, calibrates and correlates findings into multi-step exploit chains, and generates Markdown, JSON, and interactive HTML reports with reproducible `curl` sequences.
 
@@ -8,6 +10,8 @@ You drive the browser login so MFA/CAPTCHA/anti-bot checks stay clean; Janus cap
 > ⚠️ **Authorized targets only.** Use Janus exclusively on your own applications, the bundled offline labs, CTF targets, or bug-bounty programs whose policy explicitly permits automated testing — restricted to the in-scope hosts you list in `config/scope.txt`. Janus enforces a hard scope gate (`core/scope.py`), engagement-ID allowlists (`core/engagement.py`), polite pacing with no WAF/bot-detection evasion (`core/ratelimit.py`), non-destructive probes, and append-only audit logging (`core/audit.py`). You are responsible for holding authorization — see [Legal / Authorized Use](#legal--authorized-use).
 
 Related docs: [SETUP.md](SETUP.md) · [DESIGN.md](DESIGN.md) · [METHODOLOGY.md](METHODOLOGY.md) · [TESTING.md](TESTING.md) · [FIREFOX.md](FIREFOX.md)
+
+**Contents:** [Capabilities](#key-capabilities) · [Install](#install--setup) · [Quick start](#quick-start-offline-verified-labs) · [Live workflows](#live-bug-bounty--authorized-workflows) · [CLI reference](#cli-command-reference) · [Architecture](#repository-architecture) · [Legal](#legal--authorized-use)
 
 ---
 

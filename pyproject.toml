@@ -1,0 +1,19 @@
+# Janus uses a flat module layout and the ./janus launcher (no install step).
+# This file carries linter config only — it does not package the project.
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = [".venv", "runs", "config/payloads", "jwt_tool"]
+
+[tool.ruff.lint]
+# Lenient defaults: real errors (pyflakes F, pycodestyle E/W) without style noise.
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",  # line length is handled by line-length, not hard-failed
+    "E741",  # ambiguous variable names (l, I) appear in parser/crypto code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401", "F811"]
+"__init__.py" = ["F401"]
