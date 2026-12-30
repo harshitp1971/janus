@@ -39,6 +39,22 @@ authenticated response, an unauthenticated request to that same URL reads User A
 - **Chaining with unkeyed inputs:** Combine a URL discrepancy with `X-Forwarded-Host` / `X-Host`
   reflection so a dynamic endpoint is cached under a static rule with your injected host/payload.
 
+### Wildcard Cache-Rule Escape via Inconsistent Decoding (Harel "wildcard WCD" / ChatGPT ATO, 2024)
+Cache rules are often **wildcard-scoped** (cache everything under `/assets/*`, or any `*.js`). When the
+cache and origin **decode/normalize the path differently**, a crafted URL can match the static wildcard
+rule at the cache (so the response is cached) while the origin resolves it to a **dynamic, authenticated**
+endpoint — escaping the rule's intended scope. Harel's ChatGPT ATO used inconsistent decoding + path
+traversal to pull an authenticated endpoint under a cacheable wildcard path:
+```text
+/assets/..%2f..%2fapi/me          (cache matches /assets/* ; origin resolves /api/me)
+/api/me%2f..%2f..%2fassets/x.js   (cache matches *.js      ; origin resolves /api/me)
+/static/%2e%2e/account            (traversal decode depth differs cache vs origin)
+```
+Enumerate the cache's wildcard rules (static dirs, extensions) from `Cache-Control` / `X-Cache` behavior,
+then traverse from a known-cached path into an authenticated endpoint using encoded `../` whose decode
+depth the origin honors but the cache does not (or vice versa). Confirm with a cache-buster (`?ar_cb=...`),
+then an unauthenticated clean read.
+
 ---
 
 ## 2. Cache Poisoning to DoS (CPDoS)
@@ -58,7 +74,7 @@ Three primary CPDoS primitives when caches store error responses (`400`/`405`/`5
 
 ## Methodology (Cache-Busted & Safe)
 1. **Identify cache behavior (passive):** Inspect `Cache-Control`, `CDN-Cache-Control`, `Surrogate-Control`, `Age`, `X-Cache`, `CF-Cache-Status`, `Cache-Status`, and `Vary`. Flag CDN-over-private discrepancies, authenticated routes lacking `no-store`/`private`, dynamic `Origin` reflection without `Vary: Origin`, and cached `4xx`/`5xx` responses.
-2. **Test WCD safely across delimiter/normalization matrix (`?ar_cb=...`):** Probe `;`, `%3b`, `%3f`, `%23`, encoded dot-segments, and `/static/..%2f` prefixes as User A, then re-fetch cleanly without auth and compare against a soft-404 negative control.
+2. **Test WCD safely across delimiter / normalization / wildcard-rule-escape matrix (`?ar_cb=...`):** Probe `;`, `%3b`, `%3f`, `%23`, encoded dot-segments, `/static/..%2f` prefixes, and wildcard-rule traversal (`/assets/..%2f..%2fapi/me`, `/api/me%2f..%2fassets/x.js`) as User A, then re-fetch cleanly without auth and compare against a soft-404 negative control.
 3. **Test unkeyed special headers & CORS poisoning (`?ar_cb=...`):** Check `X-Forwarded-Host`, `X-Host`, `X-HTTP-Host-Override`, `X-Original-Host`, `X-Forwarded-Prefix`, `X-Forwarded-Port`, `X-Forwarded-Scheme`, `X-Forwarded-Proto`, `Front-End-Https`, `X-Original-URL`, `Forwarded`, and `Origin` reflection/persistence on clean follow-ups.
 4. **Test parameter cloaking & Fat GET (`?ar_cb=...`):** Probe semicolon parameter cloaking (`?ar_cb=...&utm_content=1;callback=ar7k9z`) and GET message body parameter overrides against clean cache-busted follow-ups.
 5. **Test CPDoS (`HMO`, Hop-by-Hop `Connection`, Single-Byte `Range`) safely (`?ar_cb=...`):** Check `X-HTTP-Method-Override: HEAD` / `X-Method-Override: POST`, Hop-by-Hop `Connection` header stripping against `Connection: close, X-AR-Bogus-Ctrl-9x`, and `Range: bytes=0-0` on isolated cache-busted URLs, then verify clean follow-up persistence.

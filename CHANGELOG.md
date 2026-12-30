@@ -7,10 +7,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
-- Expanded the methodology knowledge base to **48 playbooks** (RAG-ingested): deepened
-  AI/LLM-RAG-agent security (OWASP LLM Top 10 2025), XXE, insecure deserialization,
-  secrets/source-map exposure, and modern-API surfaces (incl. Next.js CVE-2025-29927);
-  added new **DOM clobbering** and **dependency-confusion** playbooks.
+- Expanded the methodology knowledge base to **50 playbooks** (RAG-ingested):
+  - Deepened AI/LLM-RAG-agent security (OWASP LLM Top 10 2025), XXE, insecure
+    deserialization, secrets/source-map exposure, and modern-API surfaces (incl.
+    Next.js CVE-2025-29927).
+  - Added **DOM clobbering**, **dependency confusion**, **DoubleClickjacking**, and
+    **OAuth advanced ATO chains** (cookie tossing CVE-2024-21583, "dirty dancing",
+    redirect path confusion); folded the 2024 **wildcard Web Cache Deception**
+    variant ("Gotta Cache 'em all") into the cache playbook.
 
 ## [0.1.0] — 2026-12-30
 
