@@ -8,6 +8,7 @@ high-signal lists; reference (don't commit) the multi-MB/GB ones.
 | File | Used by | Source |
 |---|---|---|
 | `jwt_secrets.txt` (~104k) | `checks/detectors/jwt_crack.py` | curated common + [wallarm/jwt-secrets](https://github.com/wallarm/jwt-secrets) — common secrets first for fast hits, then the full list. Cracked PortSwigger `secret1` ✓ |
+| `directories.txt` (317) | content discovery (`ffuf`); forced-browsing reference | curated high-signal (admin/auth/api/vcs/config/backup/actuator) — distilled from SecLists `common.txt`/`raft`, Assetnote, dirsearch; common/high-signal first |
 
 ## Reference — pull on demand (keep OUT of git; too large)
 
@@ -22,8 +23,11 @@ Fetch into `config/payloads/_installed/` (gitignored) or point tools at them.
 - Prefer **passive** (crt.sh/certspotter/OTX) first; brute only to fill gaps.
 
 ### Content / directories (`ffuf`)
-- SecLists → `Discovery/Web-Content/raft-large-directories.txt`, `common.txt`
-- https://github.com/orwagodfather/wordlist — modern web-content
+- **Bundled:** `directories.txt` (317 high-signal hidden dirs/files) — try first:
+  `ffuf -w config/payloads/directories.txt -u https://TARGET/FUZZ`.
+- SecLists → `Discovery/Web-Content/raft-medium-directories.txt` (~30k, thorough default),
+  `raft-large-directories.txt` (exhaustive), `common.txt` (4,751, quick)
+- https://github.com/orwagodfather/wordlist ; https://wordlists.assetnote.io/ — modern web-content
 
 ### Parameters (`arjun` / param mining)
 - https://github.com/s0md3v/Arjun → `db/*` (ships with arjun)

@@ -7,7 +7,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
-- Expanded the methodology knowledge base to **54 playbooks** (RAG-ingested):
+- Expanded the methodology knowledge base to **55 playbooks** (RAG-ingested):
   - Deepened AI/LLM-RAG-agent security (OWASP LLM Top 10 2025), XXE, insecure
     deserialization, secrets/source-map exposure, and modern-API surfaces (incl.
     Next.js CVE-2025-29927).
@@ -17,6 +17,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     variant ("Gotta Cache 'em all") into the cache playbook.
   - Added **CSS injection / scriptless exfiltration**, **DNS rebinding** (SSRF TOCTOU),
     **HTTP parameter pollution**, and **postMessage** cross-window messaging playbooks.
+  - Added **account pre-hijacking** (USENIX 2022 pre-registration attacks: classic-federated
+    merge, unexpired session, trojan identifier, unexpired email-change, non-verifying IdP).
+- Bundled a curated high-signal `config/payloads/directories.txt` (317 hidden dirs/files)
+  for content discovery (`ffuf`); documented in `config/payloads/WORDLISTS.md`.
 
 ## [0.1.0] — 2026-12-30
 
