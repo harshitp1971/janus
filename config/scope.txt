@@ -1,0 +1,7 @@
+# Janus scope — in-scope hosts (the HARD gate). One entry per line.
+# Ships with safe localhost defaults so the offline labs and tests run.
+# Add ONLY hosts you are authorized to test (see config/scope.example.txt).
+# Tip: keep your local edits out of git with:
+#   git update-index --skip-worktree config/scope.txt
+localhost
+127.0.0.1

@@ -16,8 +16,10 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
 import os
+import pytest
 import socket
 import threading
 from pathlib import Path
@@ -266,6 +268,10 @@ def test_mitm_addon_ws_and_h2_flow_store(tmp_path: Path):
 
 
 # 5. BrowserVerify storage_state & SPA route extraction (mocked Playwright page/context)
+@pytest.mark.skipif(
+    importlib.util.find_spec("playwright") is None,
+    reason="optional 'playwright' package not installed (browser-verify feature)",
+)
 def test_browser_verify_storage_state_and_routes(tmp_path: Path):
     from agent.browser import BrowserVerify
 

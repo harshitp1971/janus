@@ -12,7 +12,6 @@ venv/
 !.env.example
 
 # ---- Engagement / scope (operator-specific; copy from the *.example files) ----
-config/scope.txt
 config/scope_*.txt
 config/engagement.yaml
 config/engagement_*.yaml

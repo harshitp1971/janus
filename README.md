@@ -37,6 +37,7 @@ bash setup.sh
 # Or manual virtualenv install
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-dev.txt   # test + lint tools (optional)
 
 # Check optional external Go/CLI recon tools (subfinder, httpx, dnsx, nuclei, dalfox, etc.)
 ./janus tools

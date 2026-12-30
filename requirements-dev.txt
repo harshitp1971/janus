@@ -1,0 +1,9 @@
+# Development / test dependencies.
+#   pip install -r requirements-dev.txt
+#
+# (Runtime deps are in requirements.txt. The optional browser-verify feature
+#  additionally needs:  pip install playwright && playwright install chromium)
+
+pytest>=8.0
+responses>=0.25     # HTTP mocking used by the test suite
+ruff>=0.6           # linter, used by `make lint`
