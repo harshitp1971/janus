@@ -1,147 +1,233 @@
-# Janus
+<p align="center">
+  <img src="docs/janus-logo.svg" width="116" alt="Janus logo" />
+</p>
 
-[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Detectors](https://img.shields.io/badge/detectors-52-brightgreen.svg) ![Signatures](https://img.shields.io/badge/signatures-105-brightgreen.svg) ![Tests](https://img.shields.io/badge/tests-287-brightgreen.svg) ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+<h1 align="center">Janus</h1>
 
-Human-in-the-loop, AI-assisted **Auth / OAuth / API / Web** security assessment engine.
-You drive the browser login so MFA/CAPTCHA/anti-bot checks stay clean; Janus captures dual-account (`A` / `B`) HTTP traffic, maps the attack surface with adaptive multi-wave recon, runs negative-controlled active and passive checks, calibrates and correlates findings into multi-step exploit chains, and generates Markdown, JSON, and interactive HTML reports with reproducible `curl` sequences.
+<p align="center">
+  <strong>Human-in-the-loop, AI-assisted Auth / OAuth / API / Web security assessment engine.</strong>
+</p>
 
-*Named for Janus, the two-faced Roman god of gates and duality — two accounts (`A`/`B`) diffed, two operators (you and the AI) taking turns, and every doorway (auth, session, API) probed from both sides.*
+<p align="center">
+  Dual-account (A/B) differential testing · 52 detectors · 105 knowledge signatures ·<br/>
+  28-rule exploit-chain correlation · Markdown / JSON / interactive-HTML / SARIF reports.
+</p>
 
-> ⚠️ **Authorized targets only.** Use Janus exclusively on your own applications, the bundled offline labs, CTF targets, or bug-bounty programs whose policy explicitly permits automated testing — restricted to the in-scope hosts you list in `config/scope.txt`. Janus enforces a hard scope gate (`core/scope.py`), engagement-ID allowlists (`core/engagement.py`), polite pacing with no WAF/bot-detection evasion (`core/ratelimit.py`), non-destructive probes, and append-only audit logging (`core/audit.py`). You are responsible for holding authorization — see [Legal / Authorized Use](#legal--authorized-use).
+<p align="center">
+  <a href="LICENSE"><img alt="License: GPLv3" src="https://img.shields.io/badge/License-GPLv3-blue.svg"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue.svg">
+  <img alt="Detectors" src="https://img.shields.io/badge/detectors-52-brightgreen.svg">
+  <img alt="Signatures" src="https://img.shields.io/badge/signatures-105-brightgreen.svg">
+  <img alt="Playbooks" src="https://img.shields.io/badge/methodology-55%20playbooks-brightgreen.svg">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-305-brightgreen.svg">
+  <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg">
+</p>
 
-Related docs: [SETUP.md](SETUP.md) · [DESIGN.md](DESIGN.md) · [METHODOLOGY.md](METHODOLOGY.md) · [TESTING.md](TESTING.md) · [FIREFOX.md](FIREFOX.md)
+> ⚠️ **Authorized targets only.** Use Janus **exclusively** on your own applications, the bundled offline labs, CTF targets, or bug-bounty programs whose policy **explicitly permits automated testing** — and only against the in-scope hosts you list in `config/scope.txt`. Janus enforces a hard scope gate, engagement-ID allowlists, polite pacing with **no WAF/bot-detection evasion**, non-destructive probes, and append-only audit logging. **Testing systems you are not authorized to test is illegal — you alone are responsible.** See [Legal / Authorized use](#-legal--authorized-use).
 
-**Contents:** [Capabilities](#key-capabilities) · [Install](#install--setup) · [Quick start](#quick-start-offline-verified-labs) · [Live workflows](#live-bug-bounty--authorized-workflows) · [CLI reference](#cli-command-reference) · [Architecture](#repository-architecture) · [Legal](#legal--authorized-use)
+*Named for **Janus**, the two-faced Roman god of gates and duality — two accounts (`A`/`B`) diffed, two operators (you and the AI) taking turns, and every doorway (auth, session, API) probed from both sides.*
 
 ---
 
-## Key Capabilities
+## Contents
 
-- **52 Detector Modules & 105 Knowledge Signatures** (`checks/detectors/`, `checks/knowledge/`):
-  - **Authentication, OAuth/OIDC, SAML & Session:** Redirect URI parser bypasses, PKCE/state CSRF, DPoP/PAR/JAR/Device-Code, OAuth nOAuth/identity linking, SAML XML signature stripping & active XSW/NameID comment truncation, WebAuthn ceremony/UV=0/replay checks, JWT (`alg:none`, `kid` traversal/SQLi, `jku`/`x5u` OOB, key confusion, JWE downgrade, cracking), MFA/OTP step-skip & rate-limit checks, password-reset Host poisoning/HPP, cookie flags & post-logout invalidation.
-  - **Access Control & Business Logic:** 3-way A/B cross-user BOLA/IDOR, Relay Global ID / UUIDv1 / ObjectId analysis, BFLA & edge/middleware/special-header bypasses (`X-Middleware-Subrequest`, Hop-by-Hop `Connection` stripping, CDN IP/scheme headers, path normalization, empty-token truthiness), BOPLA & mass-assignment, workflow step-skip & negative quantity tampering, GraphQL introspection bypass, schema-driven unauthenticated queries & mutation BOLA/BFLA.
-  - **Injection, Parser & Infrastructure:** SQLi (GET, nested JSON, GraphQL args, XML, Cookies, headers, multi-quote/paren breakout, ORDER BY, bounded sleep, OOB, **second-order stored SQLi**), NoSQLi (`$ne`/`$gt`/`$where`/`$expr`/Prisma/Mongoose/regex bisection), SSTI (multi-engine math, `[1337*3]`, multi-delimiter & header polyglots + **second-order stored SSTI**), multi-context XSS (DOM static taint + SSR hydration + CSP/Trusted Types + CSTI + CSS stylesheet/style injection + optional Playwright confirmation), SSRF (query/JSON/form/`X-WAP-Profile` header/LESS `@import` OOB, parser differentials, HTML-to-PDF renderers, auto OIDC DCR), XXE (internal entity + OOB DTD), CSRF, CORS & XS-Leaks (`COOP`/`CORP`/Fetch-Metadata/`xs_leak_search_oracle`), Host header injection (`X-Forwarded-Port`, raw HTTP/1.1), Web Cache Poisoning / Deception / CPDoS (HMO, Hop-by-Hop `Connection`, single-byte `Range`), CRLF injection & double-CRLF response splitting, Prototype Pollution (SSPP + client query), Path Traversal (GET/POST/LESS `@import (inline)` LFI), HTTP Request Smuggling & HTTP/2 `SETTINGS` posture / `h2c` upgrade audit, Deserialization parser differentials, File Upload (MIME mismatch, magic-byte/re-encode, Zip Slip, SVG inline XXE, CSV formula injection), Subdomain Takeover, WebSocket CSWSH, Secrets/SourceMaps/Cloud Bucket Exposure, and passive OS Command Surface audit.
-- **Unified Post-Processing & 28-Rule Exploit Correlator** (`checks/postprocess.py`, `checks/correlator.py`):
-  - Grounding sanity filter (`agent/grounding.py`), evidence-based confidence calibration, passive+active canonical deduplication, redundant `INFO` surface suppression, consolidated P1/P2 compound attack-chain synthesis (shared across both CLI core runs and `--agent` mode), and multi-step `Step 1 (Control) -> Step 2 (Probe) -> Expected Signal` `curl` PoCs.
-- **Adaptive Multi-Wave Recon** (`recon/`): OpenAPI/Swagger/GraphQL spec discovery, JS & SourceMap secret/endpoint/sink extraction (`recon/js_analyze.py`), CT-log/subfinder/dnsx subdomain mapping, adaptive hypothesis probing with soft-404 suppression (`recon/recon_agent.py`), and optional headless Playwright SPA crawl (`recon.enable_browser_crawl` in `config/settings.yaml`).
-- **Optional Multi-Provider Agent Orchestrator** (`agent/`, `llm/client.py`): Supports Anthropic, OpenAI-compatible, Gemini, and Ollama via `JANUS_LLM_PROVIDER` (or auto-detected env keys `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OLLAMA_HOST`). All core scanning works deterministically with zero LLM keys configured.
+[Why Janus](#-why-janus) · [Capabilities](#-key-capabilities) · [Install](#-install--setup) · [Quick start](#-quick-start-offline-labs) · [Usage: do's & don'ts](#-usage--dos--donts) · [CLI reference](#-cli-reference) · [Safety & guardrails](#-safety--guardrails) · [Architecture](#-architecture) · [Contributing](#-contributing) · [Security](#-security) · [License](#-license) · [Legal](#-legal--authorized-use)
 
 ---
 
-## Install & Setup
+## 🔭 Why Janus
+
+Most scanners either drive the whole login (and get flagged by Cloudflare / bot-detection / MFA) or test only a single account. Janus flips this:
+
+- **You** drive the browser login, so MFA / CAPTCHA / anti-bot checks stay clean.
+- **Janus** captures dual-account (`A` / `B`) HTTP traffic, maps the attack surface with adaptive multi-wave recon, runs negative-controlled active **and** passive checks, calibrates and correlates findings into multi-step exploit chains, and generates reports with reproducible `curl` sequences.
+- The **deterministic core runs with zero LLM keys**; an optional multi-provider agent (Anthropic / OpenAI-compatible / Gemini / Ollama) only *orchestrates* the proven modules on top.
+
+It's built for **bug-bounty**, **penetration testing**, **CTF**, and **AppSec** workflows — OAuth/OIDC, JWT, SAML, session, IDOR/BOLA, SSRF, XSS, SQLi, and more.
+
+---
+
+## 🧠 Key capabilities
+
+- **52 detector modules & 105 knowledge signatures** (`checks/detectors/`, `checks/knowledge/`)
+  - **Auth, OAuth/OIDC, SAML & session:** redirect-URI parser bypasses, PKCE/state CSRF, DPoP/PAR/JAR/device-code, nOAuth/identity-linking, SAML XSW & signature stripping, WebAuthn ceremony/UV=0/replay, JWT (`alg:none`, `kid` traversal/SQLi, `jku`/`x5u` OOB, key confusion, cracking), MFA/OTP step-skip, password-reset host poisoning, cookie flags & post-logout invalidation, **account pre-hijacking**.
+  - **Access control & business logic:** 3-way A/B cross-user BOLA/IDOR, Relay Global ID / UUIDv1 / ObjectId analysis, BFLA & middleware/header bypasses (`X-Middleware-Subrequest`, hop-by-hop, path normalization), BOPLA & mass-assignment, workflow step-skip, GraphQL introspection/BOLA.
+  - **Injection, parser & infra:** SQLi (incl. second-order), NoSQLi, SSTI, multi-context XSS (+ DOM clobbering), SSRF (+ DNS-rebinding methodology), XXE, CSRF, CORS & XS-Leaks, host-header injection, web cache poisoning/deception, CRLF, prototype pollution, path traversal, HTTP request smuggling & HTTP/2 posture, deserialization, file upload, subdomain takeover, WebSocket CSWSH, secrets/sourcemap/bucket exposure, HTTP parameter pollution.
+- **28-rule exploit-chain correlator** + unified post-processing: grounding, evidence-based confidence calibration, dedup, INFO triage, and multi-step `Step 1 (control) → Step 2 (probe) → expected signal` `curl` PoCs.
+- **Adaptive multi-wave recon:** OpenAPI/Swagger/GraphQL discovery, JS & sourcemap secret/endpoint extraction, CT-log/subfinder/dnsx subdomains, soft-404-suppressed hypothesis probing, optional headless Playwright SPA crawl.
+- **55 methodology playbooks** (`methodology/*.md`) fed into a RAG the agent reasons over — including current techniques (OWASP LLM Top 10, CSPT2CSRF, DoubleClickjacking, wildcard Web Cache Deception, OAuth cookie-tossing).
+- **Optional AI agent** with a fast→deep→extended→novel strategy ladder, web research (incl. CVE lookup), and **allowlisted + scope-gated + audited** CLI orchestration — the agent decides *what* to run; the safety layer decides *whether* it runs.
+- **Reporting:** Markdown, JSON, interactive XSS-escaped HTML, and SARIF v2.1.0, with a CI/CD differential PR gate.
+
+---
+
+## 📦 Install & setup
 
 ```bash
-# Quick setup via bundled helper (creates .venv + installs requirements)
+# One-shot: creates .venv, installs runtime + dev deps, runs the test suite
 bash setup.sh
+```
 
-# Or manual virtualenv install
+<details>
+<summary>Manual install</summary>
+
+```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -r requirements-dev.txt   # test + lint tools (optional)
+```
+</details>
 
-# Check optional external Go/CLI recon tools (subfinder, httpx, dnsx, nuclei, dalfox, etc.)
+```bash
+# Copy the config templates, then edit with YOUR authorized scope:
+cp config/scope.example.txt config/scope.txt
+cp config/engagement.example.yaml config/engagement.yaml   # optional entity guardrail
+
+# Check / install optional external Go/CLI recon tools (subfinder, httpx, katana, nuclei, ffuf, …)
 ./janus tools
 ./janus tools --install
 ```
 
-*(You can invoke `./janus ...` directly — it automatically runs inside `.venv/bin/python`.)*
+Requires **Python 3.10+**. `./janus …` auto-runs inside `.venv/bin/python`.
 
 ---
 
-## Quick Start (Offline Verified Labs)
+## 🚀 Quick start (offline labs)
 
-Janus ships four offline vulnerable labs with ground-truth benchmarks in `labs/registry.yaml`:
+Janus ships four intentionally-vulnerable offline labs with ground-truth benchmarks — no external target needed:
 
 ```bash
-# Terminal 1: launch one of the offline labs
-.venv/bin/python labs/local_oauth/app.py        # http://127.0.0.1:5000 (local-oauth-01)
-.venv/bin/python labs/advanced_auth/app.py      # http://127.0.0.1:5001 (advanced-auth-01)
-.venv/bin/python labs/grandmaster_lab/app.py    # http://127.0.0.1:5002 (grandmaster-01)
+# Terminal 1 — launch a lab
+.venv/bin/python labs/local_oauth/app.py        # http://127.0.0.1:5000  (local-oauth-01)
 
-# Terminal 2: seed A/B captures and benchmark against expected ground truth
+# Terminal 2 — seed A/B captures and score against ground truth
 .venv/bin/python labs/local_oauth/seed_capture.py runs/local
 ./janus bench runs/local --lab local-oauth-01
 
-# Full test suite (287 unit & end-to-end tests)
-.venv/bin/pytest -q
+# Full test suite
+.venv/bin/pytest -q      # or: make test
 ```
 
 ---
 
-## Live Bug-Bounty / Authorized Workflows
+## 🛠️ Usage — do's & don'ts
 
-1. **Configure scope first** (`config/scope.txt`), then verify with `./janus scope target.example`.
-2. **Capture + passive watcher + extension bridge (recommended daily workflow):**
-   ```bash
-   # Starts mitmproxy (:8080) + browser extension bridge (:8099) + optional passive auto-analyzer
-   ./janus start --target https://target.example --user A --auto-analyze
-   # When done capturing, run ./janus stop
-   ```
-   Or capture User `A` and User `B` separately (`./janus capture --port 8080 --user A --run-dir runs/sess1`), then analyze:
-   ```bash
-   # Passive-only zero-traffic audit (writes report.md, report.html, report.json)
-   ./janus analyze runs/sess1 --target https://target.example --passive
+### ✅ Do
 
-   # Full active assessment with unified postprocess + exploit chains
-   ./janus analyze runs/sess1 --target https://target.example
+- Run Janus **only** against assets you own, the bundled labs, CTF/training targets, or a bug-bounty program that **allows automated testing**.
+- Put **only authorized hosts** in `config/scope.txt`, then confirm: `./janus scope target.example`.
+- Drive the login yourself in the browser; let Janus observe via the proxy.
+- Start with offline labs and a **passive** pass before going active.
+- Respect program rate limits and rules of engagement.
 
-   # Deep AI-orchestrated lateral thinking & chaining (--thinking fast|deep|extended|grandmaster)
-   ./janus analyze runs/sess1 --target https://target.example --agent --thinking grandmaster
-   ```
-3. **Targeted category runs & Chrome auto-launch:**
-   ```bash
-   ./janus run --target https://target.example --chrome --only oauth-redirect,jwt,xss,ssrf
-   ./janus checks runs/sess1 --target https://target.example --only crlf-injection,secrets-exposure
-   ```
+### ⛔ Don't
+
+- **Don't** test any host that isn't in your authorized scope / `config/scope.txt`.
+- **Don't** disable or patch out the scope gate, rate limiter, or audit log.
+- **Don't** use Janus to evade WAF / bot-detection / CAPTCHA — it won't, by design, and doing so invalidates bug-bounty reports.
+- **Don't** point the agent's CLI/tools at out-of-scope targets, or run active/gated modes against production you don't own.
+- **Don't** commit `runs/`, `*.mitm`, a real `config/scope.txt` / `config/engagement.yaml`, or `.env` — they are git-ignored for a reason.
+
+### Typical workflow
+
+```bash
+# 1) Configure scope first, then capture A/B traffic (you log in manually)
+./janus start --target https://target.example --user A --auto-analyze
+# (log in as A, browse key pages; repeat for B; then:)   ./janus stop
+
+# 2) Passive-only, zero-traffic audit  → report.md / report.html / report.json
+./janus analyze runs/sess1 --target https://target.example --passive
+
+# 3) Full active assessment with exploit-chain correlation
+./janus analyze runs/sess1 --target https://target.example
+
+# 4) Targeted category run (+ Chrome auto-launch)
+./janus run --target https://target.example --chrome --only oauth-redirect,jwt,xss,ssrf
+```
+
+### ⚠️ Commands to use with care (active / gated)
+
+These send active probes, run external tools, or install binaries — **authorized scope only**:
+
+| Command / flag | What it does |
+|---|---|
+| `./janus run --agent --thinking grandmaster --auto-cli --install-tools` | Full autonomous run: the agent plans + runs **allowlisted, scope-gated** CLI tools without per-command prompts, and installs missing vetted tools on consent |
+| `./janus cli --class <vuln_class> --run` | Plans and runs an external CLI chain (`jwt_tool`, `dalfox`, `nuclei`, `sqlmap`, `ffuf`, …) for a class |
+| `./janus login-attack --url <login> --users u.txt --passwords p.txt` | Scope-gated username-enumeration / credential-spray — only where the program allows and there's **no lockout risk** |
+| `./janus oidc-ssrf --oauth-server <url> --target-url <cb>` | Active RFC 7591 OIDC Dynamic Client Registration `logo_uri` SSRF probe |
+
+Everything above still passes the scope gate, rate limiter, and audit log. Nothing destructive runs, and tool installs / shell commands require consent (`--install-tools` / `--auto-cli`) or an interactive prompt.
 
 ---
 
-## CLI Command Reference
+## 📟 CLI reference
 
 | Command | Purpose |
 |---|---|
-| `./janus run --target <url> [--chrome] [--agent] [--only cats]` | Full capture -> recon -> checks -> postprocess -> report workflow |
-| `./janus start [--port 8080] [--bridge-port 8099] [--auto-analyze]` | Start capture proxy + extension bridge together (`stop` stops both) |
-| `./janus capture [--port 8080] [--user A\|B] [--run-dir dir]` | Standalone mitmproxy HTTP/1.1 traffic capture |
+| `./janus run --target <url> [--chrome] [--agent] [--only cats]` | Full capture → recon → checks → postprocess → report |
+| `./janus start [--port 8080] [--bridge-port 8099] [--auto-analyze]` | Start capture proxy + extension bridge (`stop` stops both) |
+| `./janus capture [--port 8080] [--user A\|B] [--run-dir dir]` | Standalone mitmproxy HTTP/1.1 capture |
 | `./janus watch <run_dir> [--target url] [--active]` | Continuous watcher analyzing flows as traffic arrives |
-| `./janus analyze <run_dir> --target <url> [--passive] [--agent]` | Run recon + checks + DOM ingestion + correlator -> `report.{md,html,json}` |
-| `./janus recon <run_dir> --target <url>` | Run multi-wave recon only (`master_endpoints.json`, `attack_surface.json`) |
-| `./janus checks <run_dir> --target <url> [--only cats]` | Re-run detectors + post-processing against an existing run directory |
+| `./janus analyze <run_dir> --target <url> [--passive] [--agent]` | Recon + checks + correlator → `report.{md,html,json}` |
+| `./janus recon <run_dir> --target <url>` | Multi-wave recon only (`master_endpoints.json`, `attack_surface.json`) |
+| `./janus checks <run_dir> --target <url> [--only cats]` | Re-run detectors + post-processing on an existing run |
 | `./janus report <run_dir> --target <url>` | Re-run checks and regenerate reports |
 | `./janus bench <run_dir> [--lab id] [--save]` | Score detector accuracy against `labs/expected/*.yaml` |
-| `./janus login-attack --url <login> --users u.txt --passwords p.txt` | Scope-gated username enumeration & credential spray check |
-| `./janus oidc-ssrf --oauth-server <url> --target-url <cb>` | Manual RFC 7591 OIDC Dynamic Client Registration `logo_uri` SSRF probe |
-| `./janus cli --class <vuln_class> [--target url] [--run]` | Plan/run external CLI chains (`jwt_tool`, `dalfox`, `nuclei`, `sqlmap`, etc.) |
-| `./janus learn / research / promote` | Ingest new writeups into `methodology/*.md` (55 playbooks) & approve staged YAMLs |
+| `./janus cli --class <vuln_class> [--run]` | Plan/run external CLI chains |
+| `./janus login-attack / oidc-ssrf` | Scope-gated credential-spray / manual OIDC-SSRF probe |
+| `./janus learn / research / promote` | Ingest writeups into `methodology/*.md` (55 playbooks) & approve staged YAMLs |
 | `./janus tools [--install] / scope <host>` | Inspect/install CLI tools and check scope rules |
 
 ---
 
-## Repository Architecture
+## 🔒 Safety & guardrails
+
+Safety is built in, not bolted on:
+
+- **Scope gate** (`core/scope.py`) — imported by capture, recon, engine, and checks. Any request to a non-scope host is dropped, logged, and never sent.
+- **Engagement allowlist** (`core/engagement.py`) — optional per-entity (ObjectId) guardrail so you never touch another tenant's data.
+- **Rate limiting + backoff** (`core/ratelimit.py`) — polite pacing; on 429/403 it slows down, never rotates IP/UA.
+- **Append-only audit log** (`core/audit.py`) — every outbound request recorded for accountability and report-writing.
+- **Allowlisted, gated agent hands** (`agent/tools_access.py`) — shell commands and external-CLI execution are sanitized against a binary allowlist + scope and require consent or an operator prompt. The agent **proposes**; the operator **approves**.
+- **No credential handling** — you always type passwords / OTPs; Janus never does.
+
+---
+
+## 🏗️ Architecture
 
 ```text
 janus / main.py       CLI entrypoint & workflow orchestration
-core/                      Scope, rate-limiting, audit ledger, SafeClient HTTP, OOB manager
-capture/                   mitmproxy addon, dual-user FlowStore, Chrome launcher, live watcher
-bridge/ & extension/       Browser extension & local bridge for live DOM/localStorage capture
-parser/                    OAuth/OIDC/JWT extraction and A/B identity diff learning
-recon/                     Multi-wave recon, JS/SourceMap analyzer, spec discovery, Playwright SPA crawl
+core/                 Scope, rate-limiting, audit ledger, SafeClient HTTP, OOB manager, engagement
+capture/ bridge/ extension/   mitmproxy addon, dual-user FlowStore, Chrome launcher, live DOM/localStorage bridge
+parser/               OAuth/OIDC/JWT extraction and A/B identity diff learning
+recon/                Multi-wave recon, JS/sourcemap analyzer, spec discovery, Playwright SPA crawl
 checks/
-  detectors/               52 security detector modules (passive + active)
-  knowledge/               105 declarative YAML knowledge signatures
-  correlator.py            Consolidated 28-rule P1/P2 exploit-chain synthesizer
-  postprocess.py           Unified grounding, confidence calibration, dedup, info triage & curl PoCs
-  runner.py                Knowledge signature dispatcher & post-processing entrypoint
-engine/                    3-way semantic diffing, auth replay, synchronized H2 race_burst, yaml_probe
-agent/                     ReAct planner, DeepThinker mixer, Strategy ladder, Reflector, Grounding, CLI Expert
-learning/                  Target memory, methodology RAG (55 playbooks in methodology/), research ingestion
-report/                    Markdown, JSON, and interactive XSS-escaped HTML reports with Info Appendix
-labs/ & tests/             Offline vulnerable apps, expected benchmarks, and 287 pytest tests
+  detectors/          52 security detector modules (passive + active)
+  knowledge/          105 declarative YAML knowledge signatures
+  correlator.py       28-rule P1/P2 exploit-chain synthesizer
+  postprocess.py      Grounding, confidence calibration, dedup, info triage & curl PoCs
+engine/               3-way diffing, byte-faithful replay, H2 race, yaml_probe, OIDC-SSRF
+agent/                ReAct planner, strategy ladder, deep-thinker, reflector, grounding, CLI expert, web research
+learning/             Target memory, methodology RAG (55 playbooks), research ingestion
+report/               Markdown, JSON, interactive HTML, and SARIF reports
+labs/ & tests/        Offline vulnerable apps, expected benchmarks, and a 305-test suite
 ```
 
 ---
 
-## Legal / Authorized Use
+## 🤝 Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Adding a check is usually a new YAML signature in `checks/knowledge/` plus (if needed) a detector in `checks/detectors/`; add an offline lab + ground truth and keep `pytest` green. By contributing you agree your contributions are licensed under GPL-3.0 (inbound = outbound).
+
+## 🔐 Security
+
+Found a vulnerability **in Janus itself**? Please report it privately — see [SECURITY.md](SECURITY.md). Never commit captured target data (`runs/`, `*.mitm`) or real scope/engagement files.
+
+## 📄 License
+
+[GNU GPL-3.0](LICENSE) — copyleft; derivatives must stay open source. Copyright © 2026 Harshit Patel.
+
+## ⚖️ Legal / Authorized use
 
 Janus is an **offensive** security tool. Run it only against:
 
@@ -150,4 +236,4 @@ Janus is an **offensive** security tool. Run it only against:
 - CTF / hackathon targets; and
 - bug-bounty programs whose policy **explicitly permits automated testing**, limited to the in-scope hosts you declare in `config/scope.txt`.
 
-Fill `config/scope.txt` honestly — every out-of-scope request is dropped, logged, and never sent. Janus does not evade detection and respects rate limits, so its traffic stays legitimate, attributable, and report-ready. Testing systems you are not authorized to test is illegal; you alone are responsible for how you use this tool. Provided under the [GNU GPL-3.0](LICENSE) (copyleft — derivatives must stay open source) with no warranty; copyright (C) 2026 Harshit Patel.
+Fill `config/scope.txt` honestly — every out-of-scope request is dropped, logged, and never sent. Janus does not evade detection and respects rate limits, so its traffic stays legitimate, attributable, and report-ready. **Testing systems you are not authorized to test is illegal; you alone are responsible for how you use this tool.** Provided under the GPL-3.0 with no warranty.

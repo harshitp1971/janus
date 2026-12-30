@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Janus logo">
+  <title>Janus</title>
+  <defs>
+    <linearGradient id="janusGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#janusGrad)"/>
+  <!-- Janus: two mirrored faces flanking a central doorway (dual-account A/B + human+AI duality) -->
+  <g fill="#ffffff">
+    <path d="M57 28 C43 33 33 45 33 60 C33 75 43 87 57 92 L57 77 C48 73 45 67 45 60 C45 53 48 47 57 43 Z"/>
+    <path d="M63 28 C77 33 87 45 87 60 C87 75 77 87 63 92 L63 77 C72 73 75 67 75 60 C75 53 72 47 63 43 Z"/>
+  </g>
+  <rect x="58.5" y="32" width="3" height="56" rx="1.5" fill="#ffffff" opacity="0.5"/>
+</svg>
