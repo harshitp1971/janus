@@ -6,6 +6,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- Relicensed from MIT to **GNU GPL-3.0** (copyleft; contributions inbound = outbound).
+
 ### Added
 - Expanded the methodology knowledge base to **55 playbooks** (RAG-ingested):
   - Deepened AI/LLM-RAG-agent security (OWASP LLM Top 10 2025), XXE, insecure
@@ -47,5 +50,5 @@ Initial public release.
   evasion, and append-only audit logging.
 - Four offline vulnerable labs with ground-truth benchmarks and a 287-test suite.
 
-[Unreleased]: https://github.com/<your-username>/janus/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/<your-username>/janus/releases/tag/v0.1.0
+[Unreleased]: https://github.com/harshitp1971/janus/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/harshitp1971/janus/releases/tag/v0.1.0

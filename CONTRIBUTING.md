@@ -43,3 +43,8 @@ Run the tests:
 - **No evasion.** Don't add WAF/bot-detection/CAPTCHA bypasses or rate-limit evasion.
 - Keep the deterministic core working with **zero** LLM keys; the agent layer is optional.
 - Prefer small, signal-driven checks (diff baseline vs. mutated) over status-code guesses.
+
+## License of contributions
+
+By contributing, you agree that your contributions are licensed under the project's
+license, **GNU GPL-3.0** (inbound = outbound).

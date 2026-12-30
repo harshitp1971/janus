@@ -1,6 +1,6 @@
 # Janus
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Detectors](https://img.shields.io/badge/detectors-52-brightgreen.svg) ![Signatures](https://img.shields.io/badge/signatures-105-brightgreen.svg) ![Tests](https://img.shields.io/badge/tests-287-brightgreen.svg) ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Detectors](https://img.shields.io/badge/detectors-52-brightgreen.svg) ![Signatures](https://img.shields.io/badge/signatures-105-brightgreen.svg) ![Tests](https://img.shields.io/badge/tests-287-brightgreen.svg) ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
 Human-in-the-loop, AI-assisted **Auth / OAuth / API / Web** security assessment engine.
 You drive the browser login so MFA/CAPTCHA/anti-bot checks stay clean; Janus captures dual-account (`A` / `B`) HTTP traffic, maps the attack surface with adaptive multi-wave recon, runs negative-controlled active and passive checks, calibrates and correlates findings into multi-step exploit chains, and generates Markdown, JSON, and interactive HTML reports with reproducible `curl` sequences.
@@ -150,4 +150,4 @@ Janus is an **offensive** security tool. Run it only against:
 - CTF / hackathon targets; and
 - bug-bounty programs whose policy **explicitly permits automated testing**, limited to the in-scope hosts you declare in `config/scope.txt`.
 
-Fill `config/scope.txt` honestly — every out-of-scope request is dropped, logged, and never sent. Janus does not evade detection and respects rate limits, so its traffic stays legitimate, attributable, and report-ready. Testing systems you are not authorized to test is illegal; you alone are responsible for how you use this tool. Provided under the [MIT License](LICENSE) with no warranty.
+Fill `config/scope.txt` honestly — every out-of-scope request is dropped, logged, and never sent. Janus does not evade detection and respects rate limits, so its traffic stays legitimate, attributable, and report-ready. Testing systems you are not authorized to test is illegal; you alone are responsible for how you use this tool. Provided under the [GNU GPL-3.0](LICENSE) (copyleft — derivatives must stay open source) with no warranty; copyright (C) 2026 Harshit Patel.
