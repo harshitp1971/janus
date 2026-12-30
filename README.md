@@ -112,7 +112,7 @@ Janus ships four offline vulnerable labs with ground-truth benchmarks in `labs/r
 | `./janus login-attack --url <login> --users u.txt --passwords p.txt` | Scope-gated username enumeration & credential spray check |
 | `./janus oidc-ssrf --oauth-server <url> --target-url <cb>` | Manual RFC 7591 OIDC Dynamic Client Registration `logo_uri` SSRF probe |
 | `./janus cli --class <vuln_class> [--target url] [--run]` | Plan/run external CLI chains (`jwt_tool`, `dalfox`, `nuclei`, `sqlmap`, etc.) |
-| `./janus learn / research / promote` | Ingest new writeups into `methodology/*.md` (50 playbooks) & approve staged YAMLs |
+| `./janus learn / research / promote` | Ingest new writeups into `methodology/*.md` (54 playbooks) & approve staged YAMLs |
 | `./janus tools [--install] / scope <host>` | Inspect/install CLI tools and check scope rules |
 
 ---
@@ -134,7 +134,7 @@ checks/
   runner.py                Knowledge signature dispatcher & post-processing entrypoint
 engine/                    3-way semantic diffing, auth replay, synchronized H2 race_burst, yaml_probe
 agent/                     ReAct planner, DeepThinker mixer, Strategy ladder, Reflector, Grounding, CLI Expert
-learning/                  Target memory, methodology RAG (50 playbooks in methodology/), research ingestion
+learning/                  Target memory, methodology RAG (54 playbooks in methodology/), research ingestion
 report/                    Markdown, JSON, and interactive XSS-escaped HTML reports with Info Appendix
 labs/ & tests/             Offline vulnerable apps, expected benchmarks, and 287 pytest tests
 ```
